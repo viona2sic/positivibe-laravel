@@ -3,11 +3,13 @@
         <div class="container">
             <div class="header-wrapper d-flex align-items-center justify-content-between">
                 <div class="logo">
-                    <a href="index.html" class="logo-white">
-                        <img src="{{ asset('assets-guest') }}/images/logos/logo-white.svg" alt="logo" class="img-fluid">
+                    <a href="{{ route('home') }}" class="logo-white text-decoration-none d-flex align-items-center gap-2">
+                        <img src="{{ asset('assets-guest') }}/images/logos/logo-white.svg" alt="PositiVibe" class="img-fluid" style="height: 32px;">
+                        <span class="text-white fw-bold fs-5 tracking-wide">PositiVibe</span>
                     </a>
-                    <a href="index.html" class="logo-dark">
-                        <img src="{{ asset('assets-guest') }}/images/logos/logo-dark.svg" alt="logo" class="img-fluid">
+                    <a href="{{ route('home') }}" class="logo-dark text-decoration-none d-flex align-items-center gap-2">
+                        <img src="{{ asset('assets-guest') }}/images/logos/logo-dark.svg" alt="PositiVibe" class="img-fluid" style="height: 32px;">
+                        <span class="text-dark fw-bold fs-5 tracking-wide">PositiVibe</span>
                     </a>
                 </div>
                 <div class="d-flex align-items-center gap-4">
@@ -28,53 +30,39 @@
                                 <div class="d-flex flex-column gap-3">
                                     <ul class="header-menu list-unstyled mb-0 d-flex flex-column gap-2">
                                         <li class="header-item">
-                                            <a href="index.html" aria-current="true"
-                                                class="header-link active hstack gap-2 fs-7 fw-bold text-dark"><img
-                                                    src="{{ asset('assets-guest') }}/images/svgs/secondary-leaf.svg" alt=""
-                                                    width="20" height="20"
-                                                    class="img-fluid animate-spin">Home</a>
+                                            <a href="{{ route('home') }}"
+                                                class="header-link active hstack gap-2 fs-7 fw-bold text-dark">
+                                                <iconify-icon icon="solar:home-2-bold" class="fs-6 text-primary"></iconify-icon>
+                                                Beranda
+                                            </a>
                                         </li>
                                         <li class="header-item">
-                                            <a href="about-us.html"
-                                                class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
-                                                    src="{{ asset('assets-guest') }}/images/svgs/secondary-leaf.svg" alt=""
-                                                    width="20" height="20"
-                                                    class="img-fluid animate-spin">About</a>
+                                            <a href="{{ route('home') }}#studios"
+                                                class="header-link hstack gap-2 fs-7 fw-bold text-dark">
+                                                <iconify-icon icon="solar:music-note-2-bold" class="fs-6 text-primary"></iconify-icon>
+                                                Daftar Studio
+                                            </a>
                                         </li>
                                         <li class="header-item">
-                                            <a href="projects.html"
-                                                class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
-                                                    src="{{ asset('assets-guest') }}/images/svgs/secondary-leaf.svg" alt=""
-                                                    width="20" height="20"
-                                                    class="img-fluid animate-spin">Projects</a>
+                                            <a href="{{ route('home') }}#announcements"
+                                                class="header-link hstack gap-2 fs-7 fw-bold text-dark">
+                                                <iconify-icon icon="solar:bell-bing-bold" class="fs-6 text-primary"></iconify-icon>
+                                                Pengumuman & Promo
+                                            </a>
                                         </li>
                                         <li class="header-item">
-                                            <a href="blog.html"
-                                                class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
-                                                    src="{{ asset('assets-guest') }}/images/svgs/secondary-leaf.svg" alt=""
-                                                    width="20" height="20"
-                                                    class="img-fluid animate-spin">Blog</a>
+                                            <a href="{{ route('home') }}#features"
+                                                class="header-link hstack gap-2 fs-7 fw-bold text-dark">
+                                                <iconify-icon icon="solar:star-fall-bold" class="fs-6 text-primary"></iconify-icon>
+                                                Keunggulan
+                                            </a>
                                         </li>
-                                        <li class="header-item">
-                                            <a href="index.html"
-                                                class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
-                                                    src="{{ asset('assets-guest') }}/images/svgs/secondary-leaf.svg" alt=""
-                                                    width="20" height="20"
-                                                    class="img-fluid animate-spin">Services</a>
-                                        </li>
-                                        <li class="header-item">
-                                            <a href="contact.html"
-                                                class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
-                                                    src="{{ asset('assets-guest') }}/images/svgs/secondary-leaf.svg" alt=""
-                                                    width="20" height="20"
-                                                    class="img-fluid animate-spin">Contact</a>
-                                        </li>
-                                        <li class="header-item">
-                                            <a href="index.html"
-                                                class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
-                                                    src="{{ asset('assets-guest') }}/images/svgs/secondary-leaf.svg" alt=""
-                                                    width="20" height="20"
-                                                    class="img-fluid animate-spin">Docs</a>
+                                        <li class="header-item border-top pt-2 mt-1">
+                                            <a href="{{ route('admin.login') }}"
+                                                class="header-link hstack gap-2 fs-7 fw-medium text-muted">
+                                                <iconify-icon icon="solar:shield-user-bold" class="fs-6 text-muted"></iconify-icon>
+                                                Portal Admin
+                                            </a>
                                         </li>
                                     </ul>
                                     @if(Auth::guard('pelanggan')->check())

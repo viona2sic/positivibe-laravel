@@ -48,7 +48,7 @@
 
                 <div class="row g-4">
                     <div class="col-md-4">
-                        <a href="{{ route('pelanggan.reservasi.create') }}" class="btn w-100 justify-content-center py-4 d-flex flex-column gap-2">
+                        <a href="{{ route('pelanggan.reservasi.create') }}" class="btn btn-primary w-100 justify-content-center py-4 d-flex flex-column gap-2">
                             <iconify-icon icon="lucide:calendar-plus" class="fs-4"></iconify-icon>
                             <span>Booking Studio</span>
                         </a>

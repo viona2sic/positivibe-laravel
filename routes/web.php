@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Auth\PelangganLoginController;
 use App\Http\Controllers\Auth\PelangganRegisterController;
 use App\Http\Controllers\Auth\AdminLoginController;
@@ -13,13 +14,8 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 |--------------------------------------------------------------------------
 | Dapat diakses siapa saja tanpa autentikasi.
 */
-Route::get('/', function () {
-    return view('guest.dashboard');
-})->name('home');
-
-Route::get('/guest/dashboard', function () {
-    return view('guest.dashboard');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/guest/dashboard', [HomeController::class, 'index']);
 
 
 /*

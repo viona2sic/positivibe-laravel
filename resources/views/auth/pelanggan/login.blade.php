@@ -9,7 +9,7 @@
 
     {{-- Background gradient subtle --}}
     <div class="position-absolute top-0 start-0 w-100 h-100"
-         style="background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 60%, #0d1f0d 100%); z-index: 0;"></div>
+         style="background: linear-gradient(135deg, #190F1D 0%, #301B35 60%, #190F1D 100%); z-index: 0;"></div>
 
     <div class="container position-relative z-1">
         <div class="row justify-content-center">
@@ -113,7 +113,7 @@
 
                             {{-- Submit Button --}}
                             <button type="submit" class="btn w-100 justify-content-center py-3"
-                                style="background: var(--bs-primary, #22c55e); color: #0f0f0f; border-radius: 10px; font-weight: 600; font-size: 0.95rem;">
+                                style="background: var(--bs-primary, #C77DCE); color: #ffffff; border-radius: 10px; font-weight: 600; font-size: 0.95rem;">
                                 <span>Masuk</span>
                                 <iconify-icon icon="lucide:arrow-right" class="ms-2 fs-7"></iconify-icon>
                             </button>

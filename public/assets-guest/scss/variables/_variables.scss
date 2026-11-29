@@ -4,24 +4,32 @@
 
 // colors
 $white: #fff !default;
-$gray-100: rgba(31, 42, 46, 0.12) !default;
-$gray-200: #F4F8FA !default;
-$gray-300: rgba(31, 42, 46, 0.6) !default;
-$gray-400: rgba(31, 42, 46, 0.7) !default;
-$gray-500: #1F2A2E !default;
-$black: #000 !default;
+$gray-100: rgba(48, 27, 53, 0.12) !default;
+$gray-200: #F9EFFA !default;
+$gray-300: rgba(48, 27, 53, 0.6) !default;
+$gray-400: rgba(48, 27, 53, 0.75) !default;
+$gray-500: #301B35 !default;
+$black: #190F1D !default;
+
+// Plum Aesthetic Palette
+$plum-darkest: #190F1D;
+$plum-deep:    #301B35;
+$plum-rich:    #713C75;
+$plum-primary: #C77DCE;
+$plum-soft:    #E7A9E8;
+$plum-mist:    #F9EFFA;
 
 // Color
-$blue: #C1FF72 !default;
+$blue: $plum-primary !default;
 
 // Main Colors
-$primary: $blue !default;
-$secondary: #1f2a2e !default;
-$light: $gray-100 !default;
+$primary: $plum-primary !default;
+$secondary: $plum-deep !default;
+$light: $plum-mist !default;
 $muted: $gray-300 !default;
-$dark: $gray-500 !default;
+$dark: $plum-darkest !default;
 $dark-light: $gray-400 !default;
-$light-gray: $gray-200 !default; 
+$light-gray: $plum-mist !default; 
 
 // Theme Colorss
 $theme-colors: (
@@ -106,7 +114,7 @@ $btn-font-size: 18px !default;
 $btn-border-radius-lg: 9px !default;
 
 // Font Family
-$font-family-sans-serif: "Manrope", sans-serif !default;
+$font-family-sans-serif: "Poppins", sans-serif !default;
 
 // Font Sizes
 $font-sizes: (

@@ -11,12 +11,12 @@
   </button>
   <h1 class="sr-only">Overview</h1>
 
-  <form class="hidden w-full max-w-75 md:block" role="search" action="#">
+  <form class="hidden w-full max-w-75 md:block" role="search" method="GET" action="{{ route('admin.pelanggan.index') }}">
     <div class="relative flex items-center">
       <span class="absolute left-3 text-muted">
         {!! $icon('search', 'text-muted', 18) !!}
       </span>
-      <input type="search" class="form-control h-9 py-0 ps-9" placeholder="Search..." aria-label="Search" />
+      <input type="search" name="q" value="{{ request('q') }}" class="form-control h-9 py-0 ps-9" placeholder="Cari pelanggan..." aria-label="Search" />
     </div>
   </form>
 

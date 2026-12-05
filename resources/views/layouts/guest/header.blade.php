@@ -4,13 +4,13 @@
             <div class="header-wrapper d-flex align-items-center justify-content-between">
                 <div class="logo">
                     <a href="{{ route('home') }}" class="logo-white text-decoration-none d-flex align-items-center gap-2">
-                        <img src="{{ asset('assets-guest') }}/images/logos/logo-white.svg" alt="PositiVibe" class="img-fluid" style="height: 32px;">
+                        {{-- <img src="{{ asset('assets-guest') }}/images/logos/logo-white.svg" alt="PositiVibe" class="img-fluid" style="height: 32px;"> --}}
                         <span class="text-white fw-bold fs-5 tracking-wide">PositiVibe</span>
                     </a>
-                    <a href="{{ route('home') }}" class="logo-dark text-decoration-none d-flex align-items-center gap-2">
+                    {{-- <a href="{{ route('home') }}" class="logo-dark text-decoration-none d-flex align-items-center gap-2">
                         <img src="{{ asset('assets-guest') }}/images/logos/logo-dark.svg" alt="PositiVibe" class="img-fluid" style="height: 32px;">
                         <span class="text-dark fw-bold fs-5 tracking-wide">PositiVibe</span>
-                    </a>
+                    </a> --}}
                 </div>
                 <div class="d-flex align-items-center gap-4">
 
@@ -55,13 +55,6 @@
                                                 class="header-link hstack gap-2 fs-7 fw-bold text-dark">
                                                 <iconify-icon icon="solar:star-fall-bold" class="fs-6 text-primary"></iconify-icon>
                                                 Keunggulan
-                                            </a>
-                                        </li>
-                                        <li class="header-item border-top pt-2 mt-1">
-                                            <a href="{{ route('admin.login') }}"
-                                                class="header-link hstack gap-2 fs-7 fw-medium text-muted">
-                                                <iconify-icon icon="solar:shield-user-bold" class="fs-6 text-muted"></iconify-icon>
-                                                Portal Admin
                                             </a>
                                         </li>
                                     </ul>

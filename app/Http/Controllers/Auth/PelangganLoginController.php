@@ -19,27 +19,57 @@ class PelangganLoginController extends Controller
     public function login(PelangganLoginRequest $request): RedirectResponse
     {
         $credentials = $request->only('email', 'password');
+        $remember    = $request->boolean('remember');
 
-        if (! Auth::guard('pelanggan')->attempt($credentials, $request->boolean('remember'))) {
-            return back()
-                ->withInput($request->only('email'))
-                ->withErrors(['email' => 'Email atau password tidak sesuai.']);
+        // 1. Cek login sebagai Admin / Superadmin terlebih dahulu
+        if (Auth::guard('admin')->attempt($credentials, $remember)) {
+            $admin = Auth::guard('admin')->user();
+
+            if (! $admin->is_active) {
+                Auth::guard('admin')->logout();
+
+                return back()
+                    ->withInput($request->only('email'))
+                    ->withErrors(['email' => 'Akun admin Anda telah dinonaktifkan. Hubungi superadmin.']);
+            }
+
+            $request->session()->regenerate();
+
+            $intended = session()->pull('url.intended');
+            $target   = ($intended && str_contains($intended, '/admin'))
+                ? $intended
+                : route('admin.dashboard');
+
+            return redirect($target)
+                ->with('success', 'Selamat datang, ' . $admin->name . '!');
         }
 
-        // Periksa status aktif
-        if (! Auth::guard('pelanggan')->user()->is_active) {
-            Auth::guard('pelanggan')->logout();
-            return back()
-                ->withInput($request->only('email'))
-                ->withErrors(['email' => 'Akun Anda telah dinonaktifkan. Hubungi kami untuk informasi lebih lanjut.']);
+        // 2. Jika bukan admin, cek login sebagai Pelanggan
+        if (Auth::guard('pelanggan')->attempt($credentials, $remember)) {
+            $pelanggan = Auth::guard('pelanggan')->user();
+
+            if (! $pelanggan->is_active) {
+                Auth::guard('pelanggan')->logout();
+
+                return back()
+                    ->withInput($request->only('email'))
+                    ->withErrors(['email' => 'Akun Anda telah dinonaktifkan. Hubungi kami untuk informasi lebih lanjut.']);
+            }
+
+            $request->session()->regenerate();
+
+            $intended = session()->pull('url.intended');
+            $target   = ($intended && ! str_contains($intended, '/admin'))
+                ? $intended
+                : route('pelanggan.dashboard');
+
+            return redirect($target)
+                ->with('success', 'Selamat datang kembali, ' . $pelanggan->name . '!');
         }
 
-        $request->session()->regenerate();
-
-        $intended = session()->pull('url.intended', route('pelanggan.dashboard'));
-
-        return redirect($intended)
-            ->with('success', 'Selamat datang kembali, ' . Auth::guard('pelanggan')->user()->name . '!');
+        return back()
+            ->withInput($request->only('email'))
+            ->withErrors(['email' => 'Email atau password tidak sesuai.']);
     }
 
     public function logout(Request $request): RedirectResponse

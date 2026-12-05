@@ -21,7 +21,7 @@
                         <img src="{{ asset('assets-guest/images/logos/logo-white.svg') }}" alt="PositiVibe" height="36">
                     </a>
                     <h2 class="text-white mb-1">Masuk ke akun Anda</h2>
-                    <p class="text-white text-opacity-50 fs-6 mb-0">Selamat datang kembali di PositiVibe Studio</p>
+                    <p class="text-white text-opacity-50 fs-6 mb-0">Masuk sebagai pelanggan atau admin PositiVibe Studio</p>
                 </div>
 
                 {{-- Alert Sukses --}}

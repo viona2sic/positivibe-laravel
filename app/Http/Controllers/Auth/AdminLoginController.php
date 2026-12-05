@@ -11,9 +11,9 @@ use Illuminate\View\View;
 
 class AdminLoginController extends Controller
 {
-    public function showLoginForm(): View
+    public function showLoginForm(): RedirectResponse
     {
-        return view('auth.admin.login');
+        return redirect()->route('pelanggan.login');
     }
 
     public function login(AdminLoginRequest $request): RedirectResponse
@@ -50,7 +50,7 @@ class AdminLoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()
-            ->route('admin.login')
+            ->route('pelanggan.login')
             ->with('success', 'Anda berhasil keluar dari panel admin.');
     }
 }

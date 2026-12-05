@@ -7,6 +7,8 @@ use App\Http\Controllers\Auth\PelangganRegisterController;
 use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Pelanggan\DashboardController as PelangganDashboardController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\PelangganController as AdminPelangganController;
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,7 +25,7 @@ Route::get('/guest/dashboard', [HomeController::class, 'index']);
 | Auth Pelanggan (Guest-only: belum login pelanggan)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['guest.pelanggan:pelanggan'])->prefix('auth')->name('pelanggan.')->group(function () {
+Route::middleware(['guest.pelanggan:pelanggan,admin'])->prefix('auth')->name('pelanggan.')->group(function () {
     Route::get('/login', [PelangganLoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [PelangganLoginController::class, 'login'])->name('login.submit');
     Route::get('/register', [PelangganRegisterController::class, 'showRegistrationForm'])->name('register');
@@ -88,4 +90,13 @@ Route::post('/admin/logout', [AdminLoginController::class, 'logout'])
 Route::middleware(['auth.admin'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard Admin
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::post('/reservations/{reservation}/check-in', [AdminDashboardController::class, 'checkIn'])->name('reservations.check-in');
+    Route::post('/payments/{payment}/verify', [AdminDashboardController::class, 'verifyPayment'])->name('payments.verify');
+
+    // Daftar & Detail Pelanggan
+    Route::get('/pelanggan', [AdminPelangganController::class, 'index'])->name('pelanggan.index');
+    Route::get('/pelanggan/{pelanggan}', [AdminPelangganController::class, 'show'])->name('pelanggan.show');
+
+    // CRUD Pengumuman & Agenda
+    Route::resource('announcements', AdminAnnouncementController::class)->except(['show']);
 });

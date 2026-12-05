@@ -20,7 +20,7 @@ class AuthAdmin
             session()->put('url.intended', $request->url());
 
             return redirect()
-                ->route('admin.login')
+                ->route('pelanggan.login')
                 ->with('error', 'Silakan login sebagai admin terlebih dahulu.');
         }
 
@@ -31,7 +31,7 @@ class AuthAdmin
             $request->session()->regenerateToken();
 
             return redirect()
-                ->route('admin.login')
+                ->route('pelanggan.login')
                 ->with('error', 'Akun admin Anda telah dinonaktifkan. Hubungi superadmin.');
         }
 

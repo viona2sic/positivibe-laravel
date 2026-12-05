@@ -34,6 +34,14 @@
         </a>
 
         <a
+          href="{{ route('admin.studios.index') }}"
+          class="flex h-12 items-center gap-2.5 rounded-[10px] ps-[15px] pe-3 text-sm font-medium no-underline transition {{ request()->routeIs('admin.studios.*') ? 'bg-[#efecf4] text-[#775da6]' : 'text-muted hover:bg-gray-100 hover:text-default' }}"
+        >
+          {!! $icon('business', request()->routeIs('admin.studios.*') ? 'text-primary shrink-0' : 'text-muted shrink-0', 20) !!}
+          <span class="grow font-medium">Kelola Studio</span>
+        </a>
+
+        <a
           href="{{ route('admin.pelanggan.index') }}"
           class="flex h-12 items-center gap-2.5 rounded-[10px] ps-[15px] pe-3 text-sm font-medium no-underline transition {{ request()->routeIs('admin.pelanggan.*') ? 'bg-[#efecf4] text-[#775da6]' : 'text-muted hover:bg-gray-100 hover:text-default' }}"
         >

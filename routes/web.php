@@ -9,6 +9,7 @@ use App\Http\Controllers\Pelanggan\DashboardController as PelangganDashboardCont
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PelangganController as AdminPelangganController;
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
+use App\Http\Controllers\Admin\StudioController as AdminStudioController;
 
 /*
 |--------------------------------------------------------------------------
@@ -96,6 +97,9 @@ Route::middleware(['auth.admin'])->prefix('admin')->name('admin.')->group(functi
     // Daftar & Detail Pelanggan
     Route::get('/pelanggan', [AdminPelangganController::class, 'index'])->name('pelanggan.index');
     Route::get('/pelanggan/{pelanggan}', [AdminPelangganController::class, 'show'])->name('pelanggan.show');
+
+    // CRUD Studio (Card Guest)
+    Route::resource('studios', AdminStudioController::class)->except(['show']);
 
     // CRUD Pengumuman & Agenda
     Route::resource('announcements', AdminAnnouncementController::class)->except(['show']);

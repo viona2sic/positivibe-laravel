@@ -27,6 +27,9 @@
       </p>
     </div>
     <div class="flex flex-wrap gap-3">
+      <a href="{{ route('admin.studios.index') }}" class="btn btn-outline-neutral flex items-center gap-2">
+        {!! $icon('business', 'text-muted', 18) !!} Kelola Studio
+      </a>
       <a href="{{ route('admin.pelanggan.index') }}" class="btn btn-outline-neutral flex items-center gap-2">
         {!! $icon('account-box', 'text-muted', 18) !!} Daftar Pelanggan
       </a>

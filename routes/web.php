@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\PelangganLoginController;
 use App\Http\Controllers\Auth\PelangganRegisterController;
 use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Pelanggan\DashboardController as PelangganDashboardController;
+use App\Http\Controllers\Pelanggan\ReservationController as PelangganReservationController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PelangganController as AdminPelangganController;
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
@@ -49,13 +50,11 @@ Route::middleware(['auth.pelanggan'])->prefix('pelanggan')->name('pelanggan.')->
     Route::get('/dashboard', [PelangganDashboardController::class, 'index'])->name('dashboard');
 
     // Route grup reservasi, riwayat, profil
-    Route::get('/reservasi', function () {
-        return redirect()->route('pelanggan.dashboard')->with('info', 'Fitur reservasi segera hadir.');
-    })->name('reservasi.index');
-
-    Route::get('/reservasi/buat', function () {
-        return redirect()->route('pelanggan.dashboard')->with('info', 'Fitur buat reservasi segera hadir.');
-    })->name('reservasi.create');
+    Route::get('/reservasi', [PelangganReservationController::class, 'index'])->name('reservasi.index');
+    Route::get('/reservasi/buat', [PelangganReservationController::class, 'create'])->name('reservasi.create');
+    Route::get('/reservasi/slots', [PelangganReservationController::class, 'slots'])->name('reservasi.slots');
+    Route::post('/reservasi', [PelangganReservationController::class, 'store'])->name('reservasi.store');
+    Route::get('/reservasi/{reservation}', [PelangganReservationController::class, 'show'])->name('reservasi.show');
 
     Route::get('/riwayat', function () {
         return redirect()->route('pelanggan.dashboard')->with('info', 'Fitur riwayat segera hadir.');

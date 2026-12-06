@@ -15,6 +15,31 @@
              style="background: linear-gradient(180deg, rgba(25,15,29,0.85) 0%, rgba(48,27,53,0.92) 100%); z-index: 1;"></div>
 
         <div class="container position-relative py-12" style="z-index: 2;">
+            {{-- Flash Alerts untuk Pelanggan yang Sudah Login --}}
+            @if (session('success'))
+                <div class="alert d-flex align-items-center gap-2 mb-5 border-0 shadow-sm"
+                     style="background: rgba(34, 197, 94, 0.18); border: 1px solid rgba(34, 197, 94, 0.35) !important; color: #86efac; border-radius: 12px; padding: 14px 18px;">
+                    <iconify-icon icon="lucide:check-circle" class="fs-5 flex-shrink-0"></iconify-icon>
+                    <span>{{ session('success') }}</span>
+                </div>
+            @endif
+
+            @if (session('info'))
+                <div class="alert d-flex align-items-center gap-2 mb-5 border-0 shadow-sm"
+                     style="background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.35) !important; color: #bae6fd; border-radius: 12px; padding: 14px 18px;">
+                    <iconify-icon icon="lucide:info" class="fs-5 flex-shrink-0"></iconify-icon>
+                    <span>{{ session('info') }}</span>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="alert d-flex align-items-center gap-2 mb-5 border-0 shadow-sm"
+                     style="background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.35) !important; color: #fca5a5; border-radius: 12px; padding: 14px 18px;">
+                    <iconify-icon icon="lucide:alert-circle" class="fs-5 flex-shrink-0"></iconify-icon>
+                    <span>{{ session('error') }}</span>
+                </div>
+            @endif
+
             <div class="row align-items-center">
                 <div class="col-lg-9 col-xl-8">
                     {{-- Badge status / sambutan --}}
@@ -23,7 +48,11 @@
                          data-aos="fade-down" data-aos-duration="800">
                         <span class="rounded-circle bg-primary" style="width: 8px; height: 8px;"></span>
                         <span class="fs-7 fw-semibold text-primary text-uppercase" style="letter-spacing: 1px;">
-                            Studio Musik Positif • PositiVibe
+                            @auth('pelanggan')
+                                Halo, {{ Auth::guard('pelanggan')->user()->name }} • PositiVibe Studio
+                            @else
+                                Studio Musik Positif • PositiVibe
+                            @endauth
                         </span>
                     </div>
 
@@ -39,23 +68,36 @@
 
                     {{-- Tombol Aksi (CTA) --}}
                     <div class="d-flex flex-wrap align-items-center gap-3" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
-                        {{-- Tombol Cek Jadwal yang diminta --}}
-                        <a href="#studios" class="btn px-4 py-3 rounded-pill hstack gap-3 shadow-lg"
-                           style="background: var(--bs-primary, #C77DCE); color: #ffffff; font-weight: 700; font-size: 1rem;">
-                            <span>Cek Jadwal & Studio</span>
-                            <span class="bg-white rounded-circle d-flex align-items-center justify-content-center"
-                                  style="width: 32px; height: 32px;">
-                                <iconify-icon icon="lucide:calendar" class="fs-6 text-dark"></iconify-icon>
-                            </span>
-                        </a>
-
-                        {{-- Tombol Masuk / Reservasi --}}
                         @auth('pelanggan')
-                            <a href="{{ route('pelanggan.dashboard') }}" class="btn btn-outline-light px-4 py-3 rounded-pill fs-6 fw-semibold">
-                                <iconify-icon icon="lucide:layout-dashboard" class="me-2"></iconify-icon>
-                                Ke Dashboard Saya
+                            <a href="{{ route('pelanggan.reservasi.create') }}" class="btn px-4 py-3 rounded-pill hstack gap-3 shadow-lg"
+                               style="background: var(--bs-primary, #C77DCE); color: #ffffff; font-weight: 700; font-size: 1rem;">
+                                <span>Booking Studio Sekarang</span>
+                                <span class="bg-white rounded-circle d-flex align-items-center justify-content-center"
+                                      style="width: 32px; height: 32px;">
+                                    <iconify-icon icon="lucide:calendar-plus" class="fs-6 text-dark"></iconify-icon>
+                                </span>
+                            </a>
+
+                            <a href="{{ route('pelanggan.reservasi.index') }}" class="btn btn-outline-light px-4 py-3 rounded-pill fs-6 fw-semibold">
+                                <iconify-icon icon="lucide:calendar-check" class="me-2"></iconify-icon>
+                                Reservasi Saya
+                            </a>
+
+                            <a href="#studios" class="btn btn-outline-light px-4 py-3 rounded-pill fs-6 fw-semibold">
+                                <iconify-icon icon="lucide:music" class="me-2"></iconify-icon>
+                                Cek Studio
                             </a>
                         @else
+                            {{-- Tombol Cek Jadwal yang diminta --}}
+                            <a href="#studios" class="btn px-4 py-3 rounded-pill hstack gap-3 shadow-lg"
+                               style="background: var(--bs-primary, #C77DCE); color: #ffffff; font-weight: 700; font-size: 1rem;">
+                                <span>Cek Jadwal & Studio</span>
+                                <span class="bg-white rounded-circle d-flex align-items-center justify-content-center"
+                                      style="width: 32px; height: 32px;">
+                                    <iconify-icon icon="lucide:calendar" class="fs-6 text-dark"></iconify-icon>
+                                </span>
+                            </a>
+
                             <a href="{{ route('pelanggan.login') }}" class="btn btn-outline-light px-4 py-3 rounded-pill fs-6 fw-semibold">
                                 <iconify-icon icon="lucide:log-in" class="me-2"></iconify-icon>
                                 Masuk untuk Booking

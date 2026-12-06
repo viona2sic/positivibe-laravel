@@ -59,13 +59,24 @@
                                         </li>
                                     </ul>
                                     @if(Auth::guard('pelanggan')->check())
-                                        <div class="d-flex flex-column gap-2">
-                                            <a href="{{ route('pelanggan.dashboard') }}"
-                                                class="btn btn-primary fs-6 px-3 py-2 text-dark w-100 hstack justify-content-center">Dashboard</a>
-                                            <form method="POST" action="{{ route('pelanggan.logout') }}">
+                                        <div class="border-top pt-3 d-flex flex-column gap-2">
+                                            <div class="fs-8 text-muted mb-1">
+                                                Masuk sebagai <strong class="text-dark">{{ Auth::guard('pelanggan')->user()->name }}</strong>
+                                            </div>
+                                            <a href="{{ route('pelanggan.reservasi.create') }}"
+                                                class="btn btn-primary fs-6 px-3 py-2 text-white w-100 hstack justify-content-center">Booking Studio</a>
+                                            <a href="{{ route('pelanggan.reservasi.index') }}"
+                                                class="btn btn-outline-dark fs-6 px-3 py-2 text-dark w-100 hstack justify-content-center">Reservasi Saya</a>
+                                            <div class="hstack gap-2">
+                                                <a href="{{ route('pelanggan.riwayat.index') }}"
+                                                    class="btn btn-outline-dark fs-7 px-2 py-2 text-dark w-50 hstack justify-content-center">Riwayat</a>
+                                                <a href="{{ route('pelanggan.profil.show') }}"
+                                                    class="btn btn-outline-dark fs-7 px-2 py-2 text-dark w-50 hstack justify-content-center">Profil</a>
+                                            </div>
+                                            <form method="POST" action="{{ route('pelanggan.logout') }}" class="m-0">
                                                 @csrf
                                                 <button type="submit"
-                                                    class="btn btn-outline-dark fs-6 px-3 py-2 text-dark w-100 hstack justify-content-center">Keluar</button>
+                                                    class="btn btn-outline-danger fs-7 px-3 py-2 w-100 hstack justify-content-center">Keluar</button>
                                             </form>
                                         </div>
                                     @else

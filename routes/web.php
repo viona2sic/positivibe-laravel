@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Pelanggan\DashboardController as PelangganDashboardController;
 use App\Http\Controllers\Pelanggan\ReservationController as PelangganReservationController;
 use App\Http\Controllers\Pelanggan\RiwayatController as PelangganRiwayatController;
+use App\Http\Controllers\Pelanggan\ProfilController as PelangganProfilController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PelangganController as AdminPelangganController;
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
@@ -60,9 +61,9 @@ Route::middleware(['auth.pelanggan'])->prefix('pelanggan')->name('pelanggan.')->
 
     Route::get('/riwayat', [PelangganRiwayatController::class, 'index'])->name('riwayat.index');
 
-    Route::get('/profil', function () {
-        return redirect()->route('pelanggan.dashboard')->with('info', 'Fitur profil segera hadir.');
-    })->name('profil.show');
+    Route::get('/profil', [PelangganProfilController::class, 'show'])->name('profil.show');
+    Route::put('/profil', [PelangganProfilController::class, 'updateProfile'])->name('profil.update');
+    Route::put('/profil/password', [PelangganProfilController::class, 'updatePassword'])->name('profil.password');
 });
 
 

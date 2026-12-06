@@ -15,6 +15,7 @@ class UserPelanggan extends Authenticatable
 
     protected $fillable = [
         'name',
+        'band_name',
         'email',
         'password',
         'phone',

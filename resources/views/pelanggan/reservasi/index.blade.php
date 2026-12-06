@@ -38,6 +38,7 @@
                     <tbody>
                         @forelse ($reservations as $reservation)
                             @php
+                                $display = $reservation->getDisplayStatus();
                                 $slots = $reservation->reservationSlots->sortBy(fn($s) => $s->studioSchedule?->start_time);
                                 $first = $slots->first()?->studioSchedule;
                                 $last  = $slots->last()?->studioSchedule;
@@ -55,8 +56,8 @@
                                 </td>
                                 <td class="fw-bold text-primary">Rp {{ number_format($reservation->total_amount, 0, ',', '.') }}</td>
                                 <td>
-                                    <span class="badge bg-dark text-white rounded-pill px-3 py-1 fs-8">
-                                        {{ strtoupper(str_replace('_', ' ', $reservation->status)) }}
+                                    <span class="badge rounded-pill px-3 py-1 fs-8 {{ $display['badge'] }}">
+                                        {{ $display['label'] }}
                                     </span>
                                 </td>
                                 <td class="px-4 text-end">

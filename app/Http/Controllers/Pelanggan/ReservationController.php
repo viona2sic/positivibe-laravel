@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Pelanggan;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Pelanggan\StoreReservationRequest;
+use App\Http\Requests\Pelanggan\UploadPaymentProofRequest;
 use App\Models\Equipment;
+use App\Models\Payment;
 use App\Models\Reservation;
 use App\Models\ReservationEquipment;
 use App\Models\ReservationSlot;
@@ -16,6 +18,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -253,6 +256,54 @@ class ReservationController extends Controller
         ]);
 
         return view('pelanggan.reservasi.show', compact('reservation'));
+    }
+
+    public function uploadPayment(UploadPaymentProofRequest $request, Reservation $reservation): RedirectResponse
+    {
+        $pelangganId = Auth::guard('pelanggan')->id();
+        abort_if($reservation->user_pelanggan_id !== $pelangganId, 403);
+
+        $displayStatus = $reservation->getDisplayStatus();
+        if ($displayStatus['key'] !== 'menunggu_bayar') {
+            return back()->with('error', 'Bukti pembayaran hanya dapat diunggah untuk reservasi berstatus Menunggu Bayar.');
+        }
+
+        $validated = $request->validated();
+        $file      = $request->file('payment_proof');
+
+        $directory = public_path('uploads/payments');
+        if (! File::isDirectory($directory)) {
+            File::makeDirectory($directory, 0755, true);
+        }
+
+        $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+        $file->move($directory, $filename);
+        $proofPath = 'uploads/payments/' . $filename;
+
+        Payment::create([
+            'reservation_id'  => $reservation->id,
+            'payment_code'    => $this->generateUniquePaymentCode(),
+            'amount'          => $reservation->total_amount,
+            'payment_method'  => $validated['payment_method'],
+            'payment_channel' => $validated['payment_channel'] ?? null,
+            'payment_status'  => 'pending',
+            'payment_proof'   => $proofPath,
+            'paid_at'         => now(),
+            'notes'           => $validated['notes'] ?? null,
+        ]);
+
+        return redirect()
+            ->route('pelanggan.reservasi.show', $reservation)
+            ->with('success', 'Bukti pembayaran berhasil diunggah dan sedang menunggu verifikasi admin.');
+    }
+
+    private function generateUniquePaymentCode(): string
+    {
+        do {
+            $code = 'PAY-' . now()->format('Ymd') . '-' . strtoupper(Str::random(5));
+        } while (Payment::where('payment_code', $code)->exists());
+
+        return $code;
     }
 
     private function getOrGenerateSlots(Studio $studio, string $date)

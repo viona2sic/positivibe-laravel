@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\PelangganRegisterController;
 use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Pelanggan\DashboardController as PelangganDashboardController;
 use App\Http\Controllers\Pelanggan\ReservationController as PelangganReservationController;
+use App\Http\Controllers\Pelanggan\RiwayatController as PelangganRiwayatController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PelangganController as AdminPelangganController;
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
@@ -55,10 +56,9 @@ Route::middleware(['auth.pelanggan'])->prefix('pelanggan')->name('pelanggan.')->
     Route::get('/reservasi/slots', [PelangganReservationController::class, 'slots'])->name('reservasi.slots');
     Route::post('/reservasi', [PelangganReservationController::class, 'store'])->name('reservasi.store');
     Route::get('/reservasi/{reservation}', [PelangganReservationController::class, 'show'])->name('reservasi.show');
+    Route::post('/reservasi/{reservation}/payment', [PelangganReservationController::class, 'uploadPayment'])->name('reservasi.payment.upload');
 
-    Route::get('/riwayat', function () {
-        return redirect()->route('pelanggan.dashboard')->with('info', 'Fitur riwayat segera hadir.');
-    })->name('riwayat.index');
+    Route::get('/riwayat', [PelangganRiwayatController::class, 'index'])->name('riwayat.index');
 
     Route::get('/profil', function () {
         return redirect()->route('pelanggan.dashboard')->with('info', 'Fitur profil segera hadir.');

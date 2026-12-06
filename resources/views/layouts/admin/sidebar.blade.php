@@ -42,6 +42,22 @@
         </a>
 
         <a
+          href="{{ route('admin.schedules.index') }}"
+          class="flex h-12 items-center gap-2.5 rounded-[10px] ps-[15px] pe-3 text-sm font-medium no-underline transition {{ request()->routeIs('admin.schedules.*') ? 'bg-[#efecf4] text-[#775da6]' : 'text-muted hover:bg-gray-100 hover:text-default' }}"
+        >
+          {!! $icon('assignment', request()->routeIs('admin.schedules.*') ? 'text-primary shrink-0' : 'text-muted shrink-0', 20) !!}
+          <span class="grow font-medium">Jadwal &amp; Blokir Slot</span>
+        </a>
+
+        <a
+          href="{{ route('admin.equipment.index') }}"
+          class="flex h-12 items-center gap-2.5 rounded-[10px] ps-[15px] pe-3 text-sm font-medium no-underline transition {{ request()->routeIs('admin.equipment.*') ? 'bg-[#efecf4] text-[#775da6]' : 'text-muted hover:bg-gray-100 hover:text-default' }}"
+        >
+          {!! $icon('briefcase-check', request()->routeIs('admin.equipment.*') ? 'text-primary shrink-0' : 'text-muted shrink-0', 20) !!}
+          <span class="grow font-medium">Alat Sewa (Equipment)</span>
+        </a>
+
+        <a
           href="{{ route('admin.pelanggan.index') }}"
           class="flex h-12 items-center gap-2.5 rounded-[10px] ps-[15px] pe-3 text-sm font-medium no-underline transition {{ request()->routeIs('admin.pelanggan.*') ? 'bg-[#efecf4] text-[#775da6]' : 'text-muted hover:bg-gray-100 hover:text-default' }}"
         >

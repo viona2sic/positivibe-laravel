@@ -13,6 +13,8 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PelangganController as AdminPelangganController;
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\StudioController as AdminStudioController;
+use App\Http\Controllers\Admin\ScheduleController as AdminScheduleController;
+use App\Http\Controllers\Admin\EquipmentController as AdminEquipmentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -100,6 +102,15 @@ Route::middleware(['auth.admin'])->prefix('admin')->name('admin.')->group(functi
 
     // CRUD Studio (Card Guest)
     Route::resource('studios', AdminStudioController::class)->except(['show']);
+
+    // Pengaturan Jadwal & Blokir Slot (studio_schedules)
+    Route::get('/schedules', [AdminScheduleController::class, 'index'])->name('schedules.index');
+    Route::post('/schedules/generate', [AdminScheduleController::class, 'generate'])->name('schedules.generate');
+    Route::patch('/schedules/{schedule}/toggle-block', [AdminScheduleController::class, 'toggleBlock'])->name('schedules.toggle-block');
+    Route::delete('/schedules/{schedule}', [AdminScheduleController::class, 'destroy'])->name('schedules.destroy');
+
+    // CRUD Equipment (Alat Sewa)
+    Route::resource('equipment', AdminEquipmentController::class)->except(['show']);
 
     // CRUD Pengumuman & Agenda
     Route::resource('announcements', AdminAnnouncementController::class)->except(['show']);
